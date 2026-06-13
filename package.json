@@ -1,0 +1,12 @@
+{
+  "name": "ziad-host",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python app.py",
+    "build": "echo 'No build step required for Python Flask frontend'",
+    "start": "python app.py"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

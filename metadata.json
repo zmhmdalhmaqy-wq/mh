@@ -1,0 +1,6 @@
+{
+  "name": "ZIAD HOST",
+  "description": "نظام استضافة سحابي متكامل يتيح إنشاء وإدارة خوادم البوتات ومشاريع بايثون بسهولة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

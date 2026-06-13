@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // [درع الحماية السحابي] - إغلاق تام لكافة الجداول ومنع استعلامات الزوار العشوائية
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // حصر الوصول إلى سجلات وخصائص خوادم المستخدمين للمالك الموثق والمسجل فقط
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // تأمين مجلد الخوادم الملحقة للمستخدم
+      match /servers/{serverId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // حماية سجل أفعال السيرفر والعمليات الحساسة
+    match /server_logs/{logId} {
+      allow read: if request.auth != null && resource.data.ownerId == request.auth.uid;
+      allow write: if request.auth != null && request.resource.data.ownerId == request.auth.uid;
+    }
+  }
+}
